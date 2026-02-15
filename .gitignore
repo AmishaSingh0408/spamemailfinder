@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+env/
+tfenv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Model files
+*.h5
+*.pkl
+
+# Data/tokenizer files
+tokenizer.pkl
+spam_classifier_model.h5
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/

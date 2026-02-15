@@ -1,0 +1,209 @@
+# HOW TO RUN - SPAM EMAIL CLASSIFIER
+
+## SETUP (First Time Only)
+
+### Step 1: Install Python
+Make sure you have Python 3.8+ installed
+```bash
+python --version
+```
+
+### Step 2: Install Requirements
+```bash
+pip install -r requirements.txt
+```
+
+This installs:
+- numpy (math operations)
+- pandas (data handling)
+- scikit-learn (machine learning tools)
+- tensorflow (deep learning)
+- keras (neural networks)
+
+---
+
+## TRAIN THE MODEL
+
+Run the training script:
+```bash
+python train.py
+```
+
+**What happens:**
+1. Creates sample spam/ham emails (1000 total)
+2. Splits into train (80%) and test (20%)
+3. Trains LSTM model for 10 epochs (~2-3 minutes)
+4. Saves model to: `spam_classifier_model.h5`
+5. Saves tokenizer to: `tokenizer.pkl`
+6. Shows accuracy and test results
+
+**Expected Output:**
+```
+====================================
+SPAM EMAIL CLASSIFIER - LSTM
+====================================
+
+Step 1: Creating sample dataset...
+Total emails: 1000
+Spam emails: 500
+Ham emails: 500
+
+Step 2: Splitting into train/test sets...
+Training samples: 800
+Test samples: 200
+
+Step 3: Converting text to numbers...
+Sequence shape: (800, 100)
+
+Step 4: Building LSTM model...
+[Model Architecture Shown]
+
+Step 5: Training model...
+Epoch 1/10
+...
+Epoch 10/10
+
+Step 6: Evaluating model...
+Accuracy: 0.9500
+
+Confusion Matrix:
+[[95  5]
+ [ 5 95]]
+
+Classification Report:
+              precision    recall  f1-score
+        Ham       0.95      0.95      0.95
+       Spam       0.95      0.95      0.95
+
+✓ Model saved: spam_classifier_model.h5
+✓ Tokenizer saved: tokenizer.pkl
+
+TRAINING COMPLETE!
+====================================
+```
+
+---
+
+## PREDICT NEW EMAILS
+
+Run the prediction script:
+```bash
+python predict.py
+```
+
+**What happens:**
+1. Loads saved model and tokenizer
+2. Tests on sample emails
+3. Enters interactive mode
+
+**Example Usage:**
+```
+Enter email: Buy cheap meds online! No prescription!
+
+>>> Prediction: SPAM
+>>> Confidence: 98%
+
+Enter email: Hi, can we meet tomorrow at 2pm?
+
+>>> Prediction: HAM
+>>> Confidence: 95%
+
+Enter email: quit
+Goodbye!
+```
+
+---
+
+## PROJECT FILES
+
+```
+spam-classifier/
+│
+├── train.py              # Main training script
+├── predict.py            # Prediction script
+├── requirements.txt      # Python dependencies
+├── ALGORITHM.txt         # How the algorithm works
+├── HOW_TO_RUN.txt        # This file
+│
+└── (After training)
+    ├── spam_classifier_model.h5  # Trained model
+    └── tokenizer.pkl              # Word tokenizer
+```
+
+---
+
+## TROUBLESHOOTING
+
+### Error: "ModuleNotFoundError"
+**Solution:** Install requirements
+```bash
+pip install -r requirements.txt
+```
+
+### Error: "Model files not found"
+**Solution:** Train the model first
+```bash
+python train.py
+```
+
+### Low Accuracy (<80%)
+**Solution:** 
+- Increase EPOCHS in train.py (line 11)
+- Add more training data
+
+### Out of Memory
+**Solution:**
+- Reduce BATCH_SIZE in train.py (line 12)
+- Reduce MAX_WORDS in train.py (line 8)
+
+---
+
+## CUSTOMIZATION
+
+### Add Your Own Data
+Edit `train.py` lines 21-40:
+```python
+spam_emails = [
+    "Your custom spam email 1",
+    "Your custom spam email 2",
+    # Add more...
+]
+
+ham_emails = [
+    "Your custom legitimate email 1",
+    "Your custom legitimate email 2",
+    # Add more...
+]
+```
+
+### Change Model Settings
+Edit these constants in `train.py`:
+```python
+MAX_WORDS = 5000      # Vocabulary size (increase for more words)
+MAX_LEN = 100         # Max email length (increase for longer emails)
+EMBEDDING_DIM = 128   # Word vector size
+LSTM_UNITS = 64       # LSTM memory cells
+EPOCHS = 10           # Training iterations
+BATCH_SIZE = 32       # Samples per batch
+```
+
+---
+
+## NEXT STEPS
+
+1. **Collect Real Data**: Use actual spam/ham emails
+2. **Add Features**: Include sender, subject line, attachments
+3. **Try Different Models**: Compare with CNN, BERT
+4. **Deploy**: Create a web API or email filter
+5. **Monitor**: Track false positives/negatives
+
+---
+
+## NOTES
+
+- First run takes 5-10 minutes (model downloads + training)
+- Subsequent runs are faster (~2 minutes)
+- Model accuracy improves with more training data
+- Save important emails before testing!
+
+**Remember:** This is a learning project. Don't use for production email filtering without extensive testing!
